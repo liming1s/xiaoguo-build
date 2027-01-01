@@ -1,0 +1,43 @@
+﻿name: build-xiaoguo-ios
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          channel: stable
+          cache: true
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+
+      - name: Versions
+        run: |
+          flutter --version
+          go version
+          pod --version
+          xcodebuild -version
+
+      - name: Build iOS (unsigned IPA)
+        env:
+          GOPROXY: https://proxy.golang.org,direct
+        run: |
+          set -e
+          python3 scripts/build_ios.py --edition all
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xiaoguo-ios-ipa
+          path: |
+            dist/ios/*.ipa
+            dist/ios/SHA256SUMS.txt
