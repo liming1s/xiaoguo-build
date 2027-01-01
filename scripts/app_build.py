@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSIONS_FILE = ROOT / 'versions.json'
 
 EDITIONS = {
-    'all': ('真果鉴', 'zhenguojian'),
+    'all': ('小果短剧', 'zhenguojian'),
     'languo': ('蓝果鉴', 'languojian'),
     'hongguo': ('红果鉴', 'hongguojian'),
 }
